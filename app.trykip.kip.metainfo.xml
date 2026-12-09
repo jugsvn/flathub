@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>app.trykip.kip</id>
+  <launchable type="desktop-id">app.trykip.kip.desktop</launchable>
+  <name>Kip</name>
+  <summary>Your break buddy for healthy eyes and a happy back</summary>
+  <developer id="app.trykip">
+    <name>FLYTDECK AI</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <url type="homepage">https://trykip.app</url>
+  <url type="help">https://trykip.app/docs-help.html</url>
+  <url type="contact">mailto:jugs@flytdeck.app</url>
+  <update_contact>jugs@flytdeck.app</update_contact>
+
+  <description>
+    <p>Kip is a little droplet who lives in your tray and looks after you while you work.</p>
+    <ul>
+      <li>Every 20 minutes he asks you to look away for 20 seconds, with a different eye exercise each time</li>
+      <li>Coach Kip walks you through short stretches for your neck, back and hips</li>
+      <li>Water breaks, posture and blink reminders, plus your own custom reminders</li>
+      <li>A short morning routine, an evening check-in and quick meditations with calm music</li>
+      <li>Breaks wait while you are watching a video or playing a game in full screen</li>
+    </ul>
+    <p>Everything stays on your computer. There is no account and no analytics.</p>
+    <p>Kip is free for 3 days, then a one-time purchase. No subscription.</p>
+  </description>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Kip in his room, ready for your next break</caption>
+      <image>https://trykip.app/assets/flathub/1-hero.jpg</image>
+    </screenshot>
+    <screenshot>
+      <caption>Rest your eyes every 20 minutes</caption>
+      <image>https://trykip.app/assets/flathub/2-eye-breaks.jpg</image>
+    </screenshot>
+    <screenshot>
+      <caption>Coach Kip gets you moving</caption>
+      <image>https://trykip.app/assets/flathub/3-coach-kip.jpg</image>
+    </screenshot>
+    <screenshot>
+      <caption>Eye exercises that help</caption>
+      <image>https://trykip.app/assets/flathub/4-eye-exercises.jpg</image>
+    </screenshot>
+    <screenshot>
+      <caption>One quiet minute</caption>
+      <image>https://trykip.app/assets/flathub/6-quiet-minute.jpg</image>
+    </screenshot>
+  </screenshots>
+
+  <categories>
+    <category>Utility</category>
+    <category>Health</category>
+  </categories>
+  <keywords>
+    <keyword>break</keyword>
+    <keyword>reminder</keyword>
+    <keyword>eye strain</keyword>
+    <keyword>20-20-20</keyword>
+    <keyword>stretch</keyword>
+    <keyword>posture</keyword>
+    <keyword>meditation</keyword>
+  </keywords>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#9be0e6</color>
+    <color type="primary" scheme_preference="dark">#1f4f5a</color>
+  </branding>
+
+  <content_rating type="oars-1.1"/>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+
+  <releases>
+    <release version="1.0.1" date="2026-12-09">
+      <description>
+        <p>Choose calm music for your meditation, and Kip now runs on Flathub.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,47 @@
+# Flathub manifest for Kip. Packs the Linux .deb from trykip.app.
+# Before submitting, build Kip 1.0.1, upload the .deb to trykip.app/downloads
+# and put its sha256 below.
+id: app.trykip.kip
+runtime: org.gnome.Platform
+runtime-version: '49'
+sdk: org.gnome.Sdk
+command: kip
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=x11
+  - --socket=pulseaudio
+  - --device=dri
+  # Tray icon
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # Idle time on GNOME Wayland, and locking the screen
+  - --talk-name=org.gnome.Mutter.IdleMonitor
+  - --talk-name=org.gnome.ScreenSaver
+  - --talk-name=org.freedesktop.ScreenSaver
+  # Opening Kip again hands over to the running copy
+  - --own-name=org.app_trykip_kip.SingleInstance
+modules:
+  - shared-modules/libayatana-appindicator/libayatana-appindicator-gtk3.json
+
+  - name: kip
+    buildsystem: simple
+    sources:
+      - type: file
+        url: https://trykip.app/downloads/Kip_1.0.1_amd64.deb
+        sha256: c3fcf6f3fb433b3f7718d0001c3780f0f8961f315caffa585267cfa8119490f3
+        dest-filename: kip.deb
+        only-arches: [x86_64]
+      - type: file
+        path: app.trykip.kip.metainfo.xml
+    build-commands:
+      - ar -x kip.deb
+      - tar -xf data.tar.gz
+      - install -Dm755 usr/bin/kip /app/bin/kip
+      - install -Dm644 usr/share/applications/Kip.desktop /app/share/applications/app.trykip.kip.desktop
+      - desktop-file-edit --set-icon=app.trykip.kip /app/share/applications/app.trykip.kip.desktop
+      - |
+        for f in usr/share/icons/hicolor/*/apps/kip.png; do
+          size=$(basename "$(dirname "$(dirname "$f")")")
+          install -Dm644 "$f" "/app/share/icons/hicolor/$size/apps/app.trykip.kip.png"
+        done
+      - install -Dm644 app.trykip.kip.metainfo.xml /app/share/metainfo/app.trykip.kip.metainfo.xml
